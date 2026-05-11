@@ -1,173 +1,249 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html>
 <head>
-  <title>Advanced Weather Dashboard</title>
-</head>
+  <title>Ultra Weather Dashboard</title>
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<body bgcolor="#d9f0ff">
+</head>
+<body>
 
 <center>
 
-  <!-- Header -->
-  <table width="90%" bgcolor="#3399ff" cellpadding="10">
-    <tr>
-      <td align="center">
-        <font size="6" color="white"><b>🌤 Weather Dashboard</b></font><br>
-        <font color="white">Your Daily Weather Updates</font>
-      </td>
-    </tr>
-  </table>
+<h1>
+<i class="fa-solid fa-cloud-sun"></i>
+Ultra Weather Dashboard
+</h1>
+<table>
+<tr>
 
-  <br>
+<td>
+<button id="darkBtn">
+<i class="fa-solid fa-moon"></i>
+Dark Mode
+</button>
+</td>
+<td>
+<input
+type="text"
+id="cityInput"
+placeholder="Search city...">
+</td>
 
-  <!-- Top Bar -->
-  <table width="90%" bgcolor="#ffffff" cellpadding="8" border="1">
-    <tr>
-      <td align="left">🌙 <button>Dark Mode</button></td>
-      <td align="center">
-        🔍 <input type="text" size="40" placeholder="Search city...">
-      </td>
-      <td align="right">📍 <button>Current Location</button></td>
-    </tr>
-  </table>
+<td>
+<button id="searchBtn">
+<i class="fa-solid fa-location-dot"></i>
+Search
+</button>
+</td>
 
-  <br>
+</tr>
+</table>
 
-  <!-- Main Weather Box -->
-  <table width="90%" bgcolor="#ffffff" border="2" cellpadding="15">
-    <tr>
-      <td align="center">
+<hr width="70%">
 
-        <font size="5"><b>📍 Khaperkheda</b></font><br>
-        🕒 09:03 — Thursday, 31 Aug
+<!-- Current Weather -->
+<h2>
+<i class="fa-solid fa-location-dot"></i>
 
-        <h1>🌡 24°C</h1>
-        <p>Feels like 22°C</p>
+<span id="cityName">
+Fetri
+</span>
 
-        <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" width="120">
-        <h2>☀ Sunny</h2>
+</h2>
 
-      </td>
-    </tr>
-  </table>
+<p id="dateTime">
+<i class="fa-solid fa-clock"></i>
+09:03 — Thursday
+</p>
 
-  <br>
+<font size="7">
+<b id="temp">24°C</b>
+</font>
 
-  <!-- Details + AQI side by side -->
-  <table width="90%" cellpadding="10">
-    <tr>
+<p>
+Feels like:
+<span id="feelsLike">22°C</span>
+</p>
 
-      <!-- Details -->
-      <td width="50%">
-        <table width="100%" border="1" bgcolor="#ffffff" cellpadding="8">
-          <tr><th colspan="2">📊 Current Details</th></tr>
-          <tr><td>☀ Sunrise</td><td>06:37 AM</td></tr>
-          <tr><td>🌙 Sunset</td><td>08:37 PM</td></tr>
-          <tr><td>💧 Humidity</td><td>41%</td></tr>
-          <tr><td>🌬 Wind</td><td>2 km/h</td></tr>
-          <tr><td>📉 Pressure</td><td>997 hPa</td></tr>
-          <tr><td>☀ UV Index</td><td>8</td></tr>
-        </table>
-      </td>
+<img
+id="weatherIcon"
+src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+width="120">
 
-      <!-- AQI -->
-      <td width="50%">
-        <table width="100%" border="1" bgcolor="#ffffff" cellpadding="8">
-          <tr><th colspan="2">🌫 Air Quality</th></tr>
-          <tr><td>AQI</td><td><b>42 (Good)</b></td></tr>
-          <tr><td>PM2.5</td><td>35 µg/m³</td></tr>
-          <tr><td>PM10</td><td>50 µg/m³</td></tr>
-          <tr><td>Ozone</td><td>20 ppb</td></tr>
-          <tr><td>NO₂</td><td>15 ppb</td></tr>
-          <tr><td>CO</td><td>0.5 ppm</td></tr>
-        </table>
-      </td>
+<h3 id="weatherCondition">
+<i class="fa-solid fa-sun"></i>
+Sunny
+</h3>
 
-    </tr>
-  </table>
+<hr width="70%">
 
-  <br>
+<!-- Weekly Forecast -->
+<h2>
+<i class="fa-solid fa-calendar-days"></i>
+Weekly Forecast
+</h2>
 
-  <!-- Forecast -->
-  <table width="90%" border="1" bgcolor="#ffffff" cellpadding="10">
-    <tr>
-      <th colspan="5">📅 5-Day Forecast</th>
-    </tr>
-    <tr align="center">
-      <td>Fri<br>⛅<br><b>20°C</b></td>
-      <td>Sat<br>⛅<br><b>22°C</b></td>
-      <td>Sun<br>☀<br><b>27°C</b></td>
-      <td>Mon<br>🌧<br><b>18°C</b></td>
-      <td>Tue<br>☁<br><b>16°C</b></td>
-    </tr>
-  </table>
+<table border="1" cellpadding="10">
 
-  <br>
+<tr>
 
-  <!-- Hourly -->
-  <table width="90%" border="1" bgcolor="#ffffff" cellpadding="10">
-    <tr><th colspan="5">⏰ Hourly Forecast</th></tr>
-    <tr align="center">
-      <td>12:00<br>☀<br>26°C</td>
-      <td>15:00<br>☀<br>27°C</td>
-      <td>18:00<br>⛅<br>27°C</td>
-      <td>21:00<br>⛅<br>25°C</td>
-      <td>00:00<br>🌙<br>22°C</td>
-    </tr>
-  </table>
+<td align="center">
+Mon<br>
+<i class="fa-solid fa-sun"></i><br>
+30°C
+</td>
 
-  <br>
+<td align="center">
+Tue<br>
+<i class="fa-solid fa-cloud"></i><br>
+28°C
+</td>
 
-  <!-- Graph -->
-  <table width="90%" border="1" bgcolor="#ffffff" cellpadding="6">
-    <tr><th colspan="3">📈 Temperature Graph</th></tr>
-    <tr><th>Time</th><th>Temp</th><th>Graph</th></tr>
-    <tr><td>12:00</td><td>26°C</td><td>██████████████</td></tr>
-    <tr><td>15:00</td><td>27°C</td><td>███████████████</td></tr>
-    <tr><td>18:00</td><td>27°C</td><td>███████████████</td></tr>
-    <tr><td>21:00</td><td>25°C</td><td>█████████████</td></tr>
-    <tr><td>00:00</td><td>22°C</td><td>██████████</td></tr>
-  </table>
+<td align="center">
+Wed<br>
+<i class="fa-solid fa-cloud-rain"></i><br>
+27°C
+</td>
 
-  <br>
+<td align="center">
+Thu<br>
+<i class="fa-solid fa-cloud-sun"></i><br>
+29°C
+</td>
 
-  <!-- Tips + Cities -->
-  <table width="90%" cellpadding="10">
-    <tr>
+<td align="center">
+Fri<br>
+<i class="fa-solid fa-sun"></i><br>
+32°C
+</td>
 
-      <td width="50%">
-        <table width="100%" border="1" bgcolor="#ffffff" cellpadding="8">
-          <tr><th>💡 Weather Tips</th></tr>
-          <tr><td>🌞 Use sunscreen</td></tr>
-          <tr><td>💧 Stay hydrated</td></tr>
-          <tr><td>🧥 Carry jacket</td></tr>
-          <tr><td>☂ Keep umbrella</td></tr>
-        </table>
-      </td>
+</tr>
 
-      <td width="50%">
-        <table width="100%" border="1" bgcolor="#ffffff" cellpadding="8">
-          <tr><th>🌍 Nearby Cities</th></tr>
-          <tr><td>Saoner — 23°C ⛅</td></tr>
-          <tr><td>Nagpur — 28°C ☀</td></tr>
-        </table>
-      </td>
+</table>
 
-    </tr>
-  </table>
+<hr width="70%">
 
-  <br>
+<!-- Daily Details -->
+<h2>
+<i class="fa-solid fa-chart-column"></i>
+Daily Details
+</h2>
 
-  <!-- Footer -->
-  <table width="90%" bgcolor="#3399ff" cellpadding="8">
-    <tr>
-      <td align="center">
-        <font color="white">🌦 Weather App | Made with HTML Only</font>
-      </td>
-    </tr>
-  </table>
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Time</th>
+<th>Humidity</th>
+<th>Wind</th>
+<th>Feels Like</th>
+</tr>
+
+<tr>
+<td>Morning</td>
+<td>65%</td>
+<td>12 km/h</td>
+<td>35°C</td>
+</tr>
+
+<tr>
+<td>Afternoon</td>
+<td>70%</td>
+<td>10 km/h</td>
+<td>36°C</td>
+</tr>
+
+<tr>
+<td>Evening</td>
+<td>60%</td>
+<td>14 km/h</td>
+<td>32°C</td>
+</tr>
+
+</table>
+
+<hr width="70%">
+
+<!-- Current Details -->
+<h2>
+<i class="fa-solid fa-circle-info"></i>
+Current Details
+</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<td><i class="fa-solid fa-sun"></i> Sunrise</td>
+<td>06:37 AM</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-moon"></i> Sunset</td>
+<td>08:37 PM</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-droplet"></i> Humidity</td>
+<td id="humidity">41%</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-wind"></i> Wind Speed</td>
+<td id="wind">2 km/h</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-gauge"></i> Pressure</td>
+<td id="pressure">997 hPa</td>
+</tr>
+
+<tr>
+<td><i class="fa-solid fa-temperature-half"></i> Feels Like</td>
+<td id="feel">22°C</td>
+</tr>
+
+</table>
+
+<hr width="70%">
+
+<h2>
+<i class="fa-solid fa-lightbulb"></i>
+Weather Tips
+</h2>
+
+<table width="60%">
+
+<tr>
+<td>• <i class="fa-solid fa-sun"></i> Use sunscreen</td>
+</tr>
+
+<tr>
+<td>• <i class="fa-solid fa-droplet"></i> Drink water</td>
+</tr>
+
+<tr>
+<td>• <i class="fa-solid fa-umbrella"></i> Carry umbrella</td>
+</tr>
+
+<tr>
+<td>• <i class="fa-solid fa-shirt"></i> Light jacket</td>
+</tr>
+
+</table>
+
+<hr width="80%">
+
+<!-- Footer -->
+<marquee>
+🌈 Stay Safe • Drink Water 💧 • Enjoy Your Day ☀️ • Keep Smiling 😊
+</marquee>
 
 </center>
 
+<!-- External JS -->
+<script src="script.js"></script>
 </body>
-</html>
+  </html>
